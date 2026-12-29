@@ -1,0 +1,287 @@
+#include "../src/forge.h"
+
+#include <QClipboard>
+#include <QMimeData>
+#include <QQmlApplicationEngine>
+#include <QQuickItem>
+#include <QQuickStyle>
+#include <QQuickWindow>
+#include <QSettings>
+#include <QSoundEffect>
+#include <QTemporaryDir>
+#include <QTest>
+#include <sodium.h>
+
+class TestKeyForge : public QObject
+{
+    Q_OBJECT
+
+    Forge forge;
+    QQmlApplicationEngine engine;
+    QQuickWindow *window = nullptr;
+
+    QQuickItem *item(const QString &name, QQuickItem *parent = nullptr)
+    {
+        if (!parent)
+            parent = window->contentItem();
+        for (auto *child : parent->childItems()) {
+            if (child->objectName() == name)
+                return child;
+            if (auto *found = item(name, child))
+                return found;
+        }
+        return nullptr;
+    }
+
+    void click(const QString &name, double x = 0.5)
+    {
+        auto *button = item(name);
+        QVERIFY2(button && button->isVisible(), qPrintable(name));
+        const auto position = button->mapToScene({button->width() * x, button->height() / 2});
+        QTest::mouseClick(window, Qt::LeftButton, {}, position.toPoint());
+        QCoreApplication::processEvents();
+    }
+
+    void capture(const QString &name)
+    {
+        if (qEnvironmentVariableIsSet("KEYFORGE_SHOTS")) {
+            QTest::qWait(50);
+            QVERIFY(window->grabWindow().save(name + ".png"));
+        }
+    }
+
+    QStringList passwords() const
+    {
+        return window->property("passwords").toStringList();
+    }
+
+    void loadWindow()
+    {
+        engine.setInitialProperties({{"forge", QVariant::fromValue(&forge)}});
+        engine.load(QUrl("qrc:/qml/Main.qml"));
+        QCOMPARE(engine.rootObjects().size(), 1);
+        window = qobject_cast<QQuickWindow *>(engine.rootObjects().first());
+        QVERIFY(window);
+        QVERIFY(QTest::qWaitForWindowExposed(window));
+    }
+
+private slots:
+    void initTestCase()
+    {
+        qApp->setOrganizationName("KeyForgeTests");
+        QQuickStyle::setStyle("Basic");
+        QVERIFY(sodium_init() >= 0);
+        loadWindow();
+    }
+
+    void generator()
+    {
+        for (int mask = 1; mask <= 15; ++mask) {
+            int lastBits = 0;
+            for (int len = 4; len <= 64; ++len) {
+                const auto bits = forge.bits(len, mask);
+                QVERIFY(bits > lastBits);
+                lastBits = bits;
+                const auto batch = forge.generate(len, 20, mask);
+                QCOMPARE(batch.size(), 20);
+                for (const QString &pwd : batch) {
+                    QCOMPARE(pwd.size(), len);
+                    int seen = 0;
+                    for (auto c : pwd) {
+                        QVERIFY(c.unicode() >= 33 && c.unicode() <= 126);
+                        seen |= c.isUpper() ? 1 : c.isLower() ? 2 : c.isDigit() ? 4 : 8;
+                    }
+                    QCOMPARE(seen, mask);
+                }
+            }
+        }
+        QCOMPARE(forge.bits(4, 15), 22);
+        QCOMPARE(forge.bits(64, 8), 320);
+        QCOMPARE(forge.bits(20, 4), 66);
+        QCOMPARE(forge.bits(20, 15), 130);
+        QVERIFY(forge.generate(4, 1, 0).isEmpty());
+        QVERIFY(forge.generate(3, 10, 15).isEmpty());
+        QVERIFY(forge.generate(64, 21, 2).isEmpty());
+        QVERIFY(forge.generate(65, 1, 1).isEmpty());
+    }
+
+    void open()
+    {
+        QCOMPARE(passwords().size(), 1);
+        QCOMPARE(passwords().first().size(), 20);
+        capture("main");
+    }
+
+    void effects()
+    {
+        auto *sound = window->findChild<QSoundEffect *>("clang");
+        QVERIFY(sound);
+        sound->setVolume(0);
+        QTRY_COMPARE(sound->status(), QSoundEffect::Ready);
+        const auto initial = passwords();
+        click("hammer");
+        QVERIFY(passwords() != initial);
+        QVERIFY(sound->isPlaying());
+        QTRY_VERIFY(item("sparks")->property("elapsed").toDouble() > 0);
+        QTest::qWait(65);
+        capture("strike");
+        click("hammer");
+        click("sound");
+        QVERIFY(!sound->isPlaying());
+        click("hammer");
+        QVERIFY(!sound->isPlaying());
+        click("sound");
+        QTRY_VERIFY(item("sparks")->property("elapsed").toDouble() >= 0.8);
+    }
+
+    void tiers()
+    {
+        QStringList names = {"Copper", "Bronze", "Iron", "Steel", "Silver", "Gold",
+                             "Platinum", "Titanium", "Black-steel", "Mithril",
+                             "Orichalcum", "Adamantite", "Ebony"};
+        for (int rank = 0; rank < names.size(); ++rank) {
+            click("tier");
+            if (rank == 0)
+                capture("metals");
+            if (names.value(rank - 1) == "Black-steel")
+                capture("black-steel-menu");
+            click("choose" + names[rank]);
+            QCOMPARE(item("strength")->property("rank").toInt(), rank);
+            capture(names[rank].toLower());
+        }
+    }
+
+    void colors()
+    {
+        const auto batch = passwords();
+        const QColor red("#e90c26");
+        QCOMPARE(item("hammer")->property("accent").value<QColor>(), red);
+        click("paletteButton");
+        capture("palette");
+        click("colorGold");
+        QCOMPARE(item("hammer")->property("ink").value<QColor>(), QColor(Qt::black));
+        QCOMPARE(item("copy")->property("accent").value<QColor>(), QColor("#ffbf00"));
+        capture("gold-preset");
+        click("hexColor");
+        QTest::keyClick(window, Qt::Key_A, Qt::ControlModifier);
+        for (auto key : {Qt::Key_0, Qt::Key_1, Qt::Key_6, Qt::Key_2, Qt::Key_A, Qt::Key_E})
+            QTest::keyClick(window, key);
+        QTest::keyClick(window, Qt::Key_Return);
+        QCOMPARE(item("hammer")->property("accent").value<QColor>(), QColor("#0162ae"));
+        QCOMPARE(item("hammer")->property("ink").value<QColor>(), QColor(Qt::white));
+        capture("custom");
+        click("paletteButton");
+        click("resetColor");
+        QTest::keyClick(window, Qt::Key_Escape);
+        QCOMPARE(item("hammer")->property("accent").value<QColor>(), red);
+        QCOMPARE(passwords(), batch);
+    }
+
+    void controls()
+    {
+        click("tier");
+        click("chooseEbony");
+        click("LengthStep", 0.9);
+        QCOMPARE(passwords().first().size(), 31);
+        click("LengthStep", 0.1);
+        QCOMPARE(passwords().first().size(), 30);
+        click("Symbols");
+        click("Uppercase");
+        click("Lowercase");
+        click("Numbers");
+        QCOMPARE(window->property("groups").toInt(), 4);
+        QVERIFY(item("Numbers")->property("checked").toBool());
+        QVERIFY(!item("Symbols")->property("checked").toBool());
+        capture("numbers");
+        click("Symbols");
+        click("Uppercase");
+        click("Lowercase");
+        QCOMPARE(window->property("groups").toInt(), 15);
+        click("LengthSlider", 0.995);
+        QCOMPARE(passwords().first().size(), 64);
+        click("QuantityStep", 0.9);
+        QCOMPARE(passwords().size(), 2);
+        click("QuantitySlider", 0.995);
+        QCOMPARE(passwords().size(), 20);
+        QTRY_VERIFY(item("password1"));
+        QVERIFY(item("password1")->property("contentHeight").toDouble() <= item("password1")->height());
+        capture("batch");
+        const auto batch = passwords();
+        click("visibility");
+        QCOMPARE(passwords(), batch);
+        QVERIFY(item("password0")->property("text").toString() == QString(64, QChar(0x2022)));
+        click("copyRow1");
+        QCOMPARE(QGuiApplication::clipboard()->text(), batch[1]);
+        click("copy");
+        QCOMPARE(QGuiApplication::clipboard()->text(), batch.join('\n'));
+        QCOMPARE(QGuiApplication::clipboard()->mimeData()->data("application/x-kde-passwordManagerHint"), "secret");
+        capture("hidden");
+        click("visibility");
+        click("QuantitySlider", 0.005);
+        QCOMPARE(passwords().size(), 1);
+    }
+
+    void keyboard()
+    {
+        click("LengthStep");
+        QTest::keyClick(window, Qt::Key_A, Qt::ControlModifier);
+        QTest::keyClick(window, Qt::Key_2);
+        QTest::keyClick(window, Qt::Key_4);
+        QTest::keyClick(window, Qt::Key_Return);
+        QCOMPARE(passwords().first().size(), 24);
+        click("visibility");
+        const auto initial = passwords();
+        QTest::keyClick(window, Qt::Key_G, Qt::ControlModifier);
+        QVERIFY(initial != passwords());
+        QTest::keyClick(window, Qt::Key_C, Qt::ControlModifier);
+        QCOMPARE(QGuiApplication::clipboard()->text(), passwords().first());
+    }
+
+    void pickerAndPersistence()
+    {
+        click("paletteButton");
+        click("moreColors");
+        auto *dialog = window->findChild<QObject *>("colorDialog");
+        QVERIFY(dialog);
+        QTRY_VERIFY_WITH_TIMEOUT(dialog->property("visible").toBool(), 1000);
+        const QColor custom("#014274");
+        QVERIFY(dialog->setProperty("selectedColor", custom));
+        QVERIFY(QMetaObject::invokeMethod(dialog, "accept"));
+        QCOMPARE(item("hammer")->property("accent").value<QColor>(), custom);
+        delete window;
+        loadWindow();
+        QCOMPARE(item("hammer")->property("accent").value<QColor>(), custom);
+        QCOMPARE(item("copy")->property("accent").value<QColor>(), custom);
+    }
+
+    void previousPalette()
+    {
+        const QColor oldRed("#ce2935");
+        const QColor custom("#025460");
+        for (const auto &color : {oldRed, custom}) {
+            delete window;
+            QSettings settings;
+            settings.remove("paletteVersion");
+            settings.setValue("buttonColor", color);
+            settings.sync();
+            loadWindow();
+            QCOMPARE(item("hammer")->property("accent").value<QColor>(),
+                     color == oldRed ? QColor("#e90c26") : custom);
+        }
+    }
+};
+
+int main(int argc, char **argv)
+{
+    // Keep tests away from the desktop clipboard and real preferences.
+    qputenv("QT_QPA_PLATFORM", "offscreen");
+    QTemporaryDir config;
+    if (!config.isValid())
+        return 1;
+    qputenv("XDG_CONFIG_HOME", config.path().toLocal8Bit());
+    QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
+    QGuiApplication app(argc, argv);
+    TestKeyForge tests;
+    return QTest::qExec(&tests, argc, argv);
+}
+#include "tst_keyforge.moc"
