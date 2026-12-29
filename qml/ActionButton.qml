@@ -7,7 +7,7 @@ Button {
     required property string glyph
     property bool primary: false
     readonly property color accent: palette.highlight
-    readonly property color ink: ApplicationWindow.window.palette.highlightedText
+    readonly property color ink: ApplicationWindow.window.contentItem.palette.highlightedText
     readonly property color shine: primary ? palette.light : Qt.lighter(accent, 1.12)
 
     height: 50
@@ -23,7 +23,7 @@ Button {
     HoverHandler { cursorShape: Qt.PointingHandCursor }
     background: Rectangle {
         radius: 8
-        border.color: control.visualFocus ? "#ffedc7" : Qt.tint(control.shine, "#50ffffff")
+        border.color: control.visualFocus ? "white" : Qt.tint(control.shine, "#50ffffff")
         border.width: control.visualFocus ? 2 : 1
         gradient: Gradient {
             GradientStop { position: 0; color: control.down ? control.palette.dark : control.shine }

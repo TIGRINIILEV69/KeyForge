@@ -3,9 +3,8 @@
 #include <QClipboard>
 #include <QGuiApplication>
 #include <QMimeData>
+#include <gmpxx.h>
 #include <sodium.h>
-
-#include <cmath>
 
 namespace {
 const QByteArray alphabets[] = {
@@ -52,13 +51,14 @@ QStringList Forge::generate(int length, int quantity, int groups) const
     return passwords;
 }
 
-int Forge::bits(int length, int groups) const
+static mpz_class countPasswords(int length, int groups)
 {
     if (!valid(length, groups))
         return 0;
 
     // Inclusion-exclusion counts the same set of strings accepted above.
-    double count = 0;
+    mpz_class count = 0;
+    mpz_class power;
     for (int subset = groups; subset; subset = (subset - 1) & groups) {
         int size = 0;
         for (int i = 0; i < 4; ++i)
@@ -66,9 +66,25 @@ int Forge::bits(int length, int groups) const
                 size += alphabets[i].size();
 
         const auto missing = qPopulationCount(unsigned(groups ^ subset));
-        count += (missing % 2 ? -1 : 1) * std::pow(double(size), length);
+        mpz_ui_pow_ui(power.get_mpz_t(), size, length);
+        if (missing % 2)
+            count -= power;
+        else
+            count += power;
     }
-    return int(std::floor(std::log2(count)));
+    return count;
+}
+
+int Forge::bits(int length, int groups) const
+{
+    const auto count = countPasswords(length, groups);
+    return int(mpz_sizeinbase(count.get_mpz_t(), 2)) - 1;
+}
+
+QString Forge::combinations(int length, int groups) const
+{
+    // Keep every digit when passing the count to QML.
+    return QString::fromStdString(countPasswords(length, groups).get_str());
 }
 
 void Forge::copy(const QString &text) const

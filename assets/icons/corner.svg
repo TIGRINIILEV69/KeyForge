@@ -1,4 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="46" height="46" viewBox="0 0 46 46">
-  <path fill="#cd9054" d="M.2 46V10Q.2.2 10 .2H46L11 2.2Q2.2 2.2 2.2 11Z"/>
-  <path fill="#f3b568" d="m8 4 3 4-3 3-4-3Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52">
+  <defs>
+    <linearGradient id="ice" x1="0" x2=".49" y1="0" y2=".49">
+      <stop stop-color="#f0ffff"/><stop offset=".35" stop-color="#65f5ff"/><stop offset="1" stop-color="#2482ac"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ice)" d="M0 52V13Q0 0 13 0H52L13 2.5Q2.5 2.5 2.5 13Z"/>
+  <path fill="#72ecf3" d="M10 5 11.6 8.4 15 10 11.6 11.6 10 15 8.4 11.6 5 10 8.4 8.4Z"/>
+  <path fill="#fff" d="M10 5v5H5l3.4-1.6Z"/>
 </svg>

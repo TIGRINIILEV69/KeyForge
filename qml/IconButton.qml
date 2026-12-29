@@ -18,11 +18,12 @@ Button {
     icon.source: "../assets/icons/" + glyph + ".svg"
     icon.width: size
     icon.height: size
-    icon.color: down || hovered ? "#ffc373" : "#e4d7c6"
+    icon.color: down || hovered ? palette.brightText : "#c2dcec"
     background: Rectangle {
         radius: width / 2
-        border.color: control.visualFocus ? "#ffb555" : control.shaded ? "#60503d" : "transparent"
-        color: control.hovered ? "#463227" : control.shaded ? "#cc171517" : "transparent"
+        border.color: control.visualFocus ? control.palette.brightText
+                    : control.shaded ? control.palette.mid : "transparent"
+        color: control.hovered ? control.palette.alternateBase : control.shaded ? control.palette.button : "transparent"
     }
     HoverHandler { cursorShape: Qt.PointingHandCursor }
 }

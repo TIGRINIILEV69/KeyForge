@@ -1,6 +1,9 @@
 QT += quick quickcontrols2 multimedia svg
+!versionAtLeast(QT_VERSION, 6.8.0): error(KeyForge needs Qt 6.8 or newer. You can also use the Flatpak.)
+VERSION = 1.0.0
+DEFINES += KEYFORGE_VERSION=\\\"$$VERSION\\\"
 CONFIG += c++17 link_pkgconfig
-PKGCONFIG += libsodium
+PKGCONFIG += libsodium gmpxx
 TARGET = keyforge
 
 SOURCES += src/forge.cpp

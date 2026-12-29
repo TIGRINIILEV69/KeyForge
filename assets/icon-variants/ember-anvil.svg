@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="coal" cx=".49" cy=".4" r=".72">
+      <stop stop-color="#a32b18"/><stop offset=".54" stop-color="#4c1519"/><stop offset="1" stop-color="#1b1018"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".15" y2="1">
+      <stop stop-color="#ffac59"/><stop offset=".47" stop-color="#b44429"/><stop offset="1" stop-color="#511821"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#fffad5"/><stop offset=".3" stop-color="#ffdc72"/><stop offset=".63" stop-color="#ff9935"/><stop offset="1" stop-color="#ff5318"/>
+    </linearGradient>
+    <linearGradient id="face" x2="0" y2="1">
+      <stop stop-color="#fffaad"/><stop offset=".28" stop-color="#ffca4c"/><stop offset="1" stop-color="#f64b12"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="url(#coal)" stroke="url(#rim)" stroke-width="3"/>
+  <path fill="#210d15" d="M13 54h28v-8h71v18h-10c-18 17-17 26-4 32l4 12H36l5-12c16-6 17-16 7-25Q26 70 13 54Z"/>
+  <path fill="url(#metal)" d="M13 49h32v14C31 63 18 58 13 49Zm31 12h58C83 77 84 87 97 91l4 12H37l4-12c17-5 18-17 3-30Z"/>
+  <path fill="#b43712" d="m44 61 6 6 45-1 7-5Zm40 12q-6 16 13 18l-7 2-10-4Z"/>
+  <path fill="#fff3a0" d="M13 49h29v3H18Zm29 42c14-6 16-14 8-24 13 12 7 20-1 24Z"/>
+  <path fill="url(#face)" d="M40 43h73v17H40Z"/>
+  <path fill="#fffccc" d="M40 42h73v4H40Zm0 17h73v2H40Z"/>
+  <path fill="#ffbf4a" d="M41 91h56l4 12H37Z"/>
+  <path fill="url(#face)" d="M40 94h58l3 9H37Z"/>
+  <path fill="#fff3aa" d="M41 91h56l1 3H40Z"/>
+  <path fill="#39121a" d="M65 79a8 8 0 1 1 8 0l3 10H62Z"/>
+  <path fill="#fff1a0" d="m69 10 3.8 12.2L84 26l-11.2 3.7L69 40l-3.8-10.3L54 26l11.2-3.8Z"/>
+  <path fill="#ffab31" d="m31 20 15 9 4 9-10-4Zm64 3 10-5-8 13-9 5Zm-71 9 7 4-5 2Zm83 3 6-4-1 5Z"/>
+  <path fill="#fff9cd" d="m32 20 9 12 9 6Zm72-1L88 36l8-5Z"/>
+</svg>

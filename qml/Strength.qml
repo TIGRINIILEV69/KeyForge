@@ -41,7 +41,8 @@ Row {
     readonly property int bits: forge.bits(length, groups)
     readonly property int rank: levels.filter(level => level.bits <= bits).length - 1
     readonly property var metal: levels[rank]
-    spacing: 9
+    readonly property bool editing: menu.visible || combinations.expanded
+    spacing: 7
 
     component MetalLabel: Text {
         required property var level
@@ -94,19 +95,28 @@ Row {
         HoverHandler { cursorShape: Qt.PointingHandCursor }
     }
 
-    Rectangle {
+    component Separator: Rectangle {
         width: 3
         height: 3
         radius: 2
         anchors.verticalCenter: parent.verticalCenter
-        color: "#9d8c7d"
+        color: root.palette.midlight
     }
+    Separator {}
     Text {
         objectName: "entropy"
         anchors.verticalCenter: parent.verticalCenter
-        color: "#c7bcb1"
+        color: root.palette.placeholderText
         text: root.bits + " bits"
         font.pixelSize: 14
+    }
+    Separator {}
+    Combinations {
+        id: combinations
+        objectName: "combinations"
+        count: root.forge.combinations(root.length, root.groups)
+        width: Math.min(implicitWidth, root.width - x)
+        height: tier.height
     }
 
     Popup {
@@ -115,14 +125,15 @@ Row {
         x: -6
         y: tier.height + 2
         padding: 6
+        margins: 4
         width: 263
         modal: true
         focus: true
         onOpened: options.itemAt(root.rank).forceActiveFocus(Qt.PopupFocusReason)
         background: Rectangle {
             radius: 10
-            border.color: "#745638"
-            color: "#242123"
+            border.color: root.palette.midlight
+            color: root.palette.button
         }
         contentItem: Column {
             Repeater {
@@ -135,12 +146,12 @@ Row {
                     objectName: "choose" + modelData.name
                     Accessible.name: modelData.name + ", " + modelData.bits + " bits or more"
                     width: parent.width
-                    height: 35
+                    height: Math.min(35, Math.floor((root.Window.height - 24) / options.count))
                     padding: 0
                     background: Rectangle {
                         radius: 5
-                        color: item.hovered || item.visualFocus ? "#48403a"
-                              : root.rank === item.index ? "#343131" : "transparent"
+                        color: item.hovered || item.visualFocus ? root.palette.mid
+                              : root.rank === item.index ? root.palette.alternateBase : "transparent"
                     }
                     contentItem: Item {
                         Ingot {
@@ -160,7 +171,7 @@ Row {
                             anchors.rightMargin: 12
                             anchors.verticalCenter: parent.verticalCenter
                             text: item.modelData.bits + "+ bits"
-                            color: "#c7bcb1"
+                            color: root.palette.placeholderText
                             font.pixelSize: 12
                         }
                     }

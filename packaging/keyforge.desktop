@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=KeyForge
+GenericName=Password Generator
+Comment=Generate random passwords locally
+Exec=keyforge
+Icon=keyforge-mithril
+Terminal=false
+Categories=Utility;
+Keywords=password;generator;random;security;

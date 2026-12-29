@@ -17,7 +17,7 @@ ListView {
         padding: 1
         width: 7
         minimumSize: 0.16
-        contentItem: Rectangle { radius: 2; color: "#aa865e" }
+        contentItem: Rectangle { radius: 2; color: view.palette.midlight }
         background: null
     }
 
@@ -27,10 +27,10 @@ ListView {
             if (/[A-Za-z]/.test(c))
                 result += c
             else if (/[0-9]/.test(c))
-                result += '<font color="#ffca70">' + c + '</font>'
+                result += '<font color="#58f5e1">' + c + '</font>'
             else {
                 const safe = c === "&" ? "&amp;" : c === "<" ? "&lt;" : c === ">" ? "&gt;" : c
-                result += '<font color="#ff864a">' + safe + '</font>'
+                result += '<font color="#7abaff">' + safe + '</font>'
             }
         }
         return result
@@ -63,7 +63,7 @@ ListView {
                     return columns <= 32 ? Math.min(17, Math.floor(width / (columns * 0.61))) : 16
                 return columns <= 32 ? Math.min(25, Math.floor(width / (columns * 0.61))) : 19
             }
-            color: "#fff2df"
+            color: "#f2fbff"
         }
         IconButton {
             objectName: "copyRow" + line.index
@@ -80,7 +80,7 @@ ListView {
             visible: line.index > 0
             width: parent.width - 12
             height: 1
-            color: "#3d3430"
+            color: view.palette.mid
         }
     }
 }

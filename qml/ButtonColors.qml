@@ -2,11 +2,11 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Controls.Basic
-import QtQuick.Dialogs
 
 Popup {
     id: popup
     required property color selected
+    readonly property bool editing: visible || dialog.visible
     signal picked(color value)
 
     readonly property var presets: [
@@ -15,6 +15,7 @@ Popup {
         { name: "Gold",   color: "#ffbf00", light: "#ffed39", dark: "#ff9000", previous: "#ffbf45" },
         { name: "Green",  color: "#24e961", light: "#99ff32", dark: "#00ba68", previous: "#65c98a" },
         { name: "Teal",   color: "#00e4d2", light: "#39ffc0", dark: "#00b5d3", previous: "#3ad4c3" },
+        { name: "Mithril", color: "#3cdff5", light: "#a2fff6", dark: "#139ad8" },
         { name: "Blue",   color: "#1262ff", light: "#12aeff", dark: "#2634eb", previous: "#538fff" },
         { name: "Violet", color: "#8a26ff", light: "#c157ff", dark: "#5513e8", previous: "#a77bfa" },
         { name: "Pink",   color: "#ff2888", light: "#ff63cd", dark: "#f80062", previous: "#f071a7" }
@@ -27,7 +28,8 @@ Popup {
     dim: false
     focus: true
     padding: 16
-    width: 306
+    margins: 4
+    width: 341
     onAboutToShow: hex.text = selected.toString().toUpperCase()
     onSelectedChanged: {
         if (!hex.activeFocus)
@@ -35,19 +37,18 @@ Popup {
     }
     background: Rectangle {
         radius: 10
-        color: "#242123"
-        border.color: "#745638"
+        color: popup.palette.window
+        border.color: popup.palette.mid
     }
 
     component Option: Button {
         id: option
         height: 34
         font.pixelSize: 14
-        palette.buttonText: "#ffe2b7"
         background: Rectangle {
             radius: 6
-            color: option.down ? "#4c392d" : option.hovered ? "#41362c" : "#312b28"
-            border.color: option.visualFocus ? "#ffd692" : "#604c3e"
+            color: option.down ? option.palette.mid : option.hovered ? option.palette.button : option.palette.light
+            border.color: option.visualFocus ? "white" : option.palette.mid
         }
         HoverHandler { cursorShape: Qt.PointingHandCursor }
     }
@@ -60,7 +61,7 @@ Popup {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Button color"
-                color: "#f5ebdf"
+                color: popup.palette.windowText
                 font.pixelSize: 16
                 font.bold: true
             }
@@ -93,7 +94,7 @@ Popup {
                         radius: height / 2
                         color: "transparent"
                         border.color: popup.selected == swatch.modelData.color ? "white"
-                                    : swatch.hovered || swatch.visualFocus ? "#ab9583" : "transparent"
+                                    : swatch.hovered || swatch.visualFocus ? "#bcbcc2" : "transparent"
                         Rectangle {
                             anchors.fill: parent
                             anchors.margins: 3
@@ -116,14 +117,11 @@ Popup {
                 id: hex
                 objectName: "hexColor"
                 Accessible.name: "Hex button color"
-                width: 134
+                width: 152
                 height: 34
                 leftPadding: 36
                 font.family: "monospace"
                 font.pixelSize: 15
-                color: "#fff2df"
-                selectionColor: "#80532d"
-                selectedTextColor: "white"
                 validator: RegularExpressionValidator { regularExpression: /#?[0-9a-fA-F]{6}/ }
                 onTextEdited: {
                     if (acceptableInput)
@@ -136,8 +134,8 @@ Popup {
                 }
                 background: Rectangle {
                     radius: 6
-                    color: "#181719"
-                    border.color: hex.activeFocus ? "#eab779" : "#584a40"
+                    color: hex.palette.base
+                    border.color: hex.activeFocus ? "white" : hex.palette.mid
                     Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
                         x: 10
@@ -151,7 +149,7 @@ Popup {
             }
             Option {
                 objectName: "moreColors"
-                width: 130
+                width: 147
                 text: "More colors…"
                 onClicked: {
                     dialog.selectedColor = popup.selected
@@ -162,11 +160,9 @@ Popup {
         }
     }
 
-    ColorDialog {
+    ColorEditor {
         id: dialog
         objectName: "colorDialog"
-        parentWindow: popup.parent.Window.window
-        title: "Button color"
         onAccepted: popup.picked(selectedColor)
     }
 }

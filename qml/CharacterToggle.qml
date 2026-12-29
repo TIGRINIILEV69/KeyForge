@@ -30,11 +30,11 @@ CheckBox {
         height: 19
         radius: 5
         gradient: Gradient {
-            GradientStop { position: 0; color: box.checked ? box.palette.light : "#171618" }
-            GradientStop { position: 0.6; color: box.checked ? box.palette.highlight : "#171618" }
-            GradientStop { position: 1; color: box.checked ? box.palette.dark : "#171618" }
+            GradientStop { position: 0; color: box.checked ? box.palette.light : box.palette.base }
+            GradientStop { position: 0.6; color: box.checked ? box.palette.highlight : box.palette.base }
+            GradientStop { position: 1; color: box.checked ? box.palette.dark : box.palette.base }
         }
-        border.color: box.checked ? Qt.tint(box.palette.light, "#44ffffff") : "#716459"
+        border.color: box.checked ? Qt.tint(box.palette.light, "#44ffffff") : box.palette.midlight
         ColorImage {
             visible: box.checked
             color: box.palette.highlightedText
@@ -45,20 +45,20 @@ CheckBox {
     }
     background: Rectangle {
         radius: 8
-        color: box.down ? "#383438" : box.hovered ? "#302c2e" : "#242223"
-        border.color: box.visualFocus ? "white" : box.hovered ? Qt.tint(box.palette.highlight, "#33ffffff") : "#463f39"
+        color: box.down ? box.palette.mid : box.hovered ? box.palette.alternateBase : box.palette.button
+        border.color: box.visualFocus ? "white" : box.hovered ? box.palette.midlight : box.palette.mid
     }
     contentItem: Text {
         leftPadding: box.indicator.width + box.spacing
         verticalAlignment: Text.AlignVCenter
-        color: "#f4eade"
+        color: box.palette.text
         text: box.text
         font.pixelSize: 15
         Text {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             text: box.sample
-            color: "#b1a69a"
+            color: box.palette.placeholderText
             font.family: "monospace"
             font.pixelSize: 13
         }

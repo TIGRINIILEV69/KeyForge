@@ -13,7 +13,7 @@ Item {
 
     Text {
         text: root.label
-        color: "#f1e8dc"
+        color: root.palette.text
         font.pixelSize: 16
         font.bold: true
         anchors.verticalCenter: stepper.verticalCenter
@@ -24,13 +24,13 @@ Item {
         width: 36
         height: stepper.height
         x: positive ? stepper.width - width : 0
-        readonly property color ink: !enabled ? "#675f56" : hover.hovered ? "white" : "#e1d6c7"
+        readonly property color ink: !enabled ? palette.midlight : hover.hovered ? palette.brightText : palette.text
         Rectangle {
             anchors.fill: parent
             anchors.margins: 2
             radius: 5
             color: (parent.positive ? stepper.up.pressed : stepper.down.pressed) ? Qt.tint(stepper.palette.highlight, "#88000000")
-                  : hover.hovered && parent.enabled ? "#433c3c" : "transparent"
+                  : hover.hovered && parent.enabled ? stepper.palette.alternateBase : "transparent"
         }
         Rectangle {
             width: 12
@@ -68,11 +68,10 @@ Item {
         font.family: "monospace"
         font.pixelSize: 16
         font.weight: Font.Bold
-        palette.text: "#f4eadc"
         background: Rectangle {
-            color: "#252323"
+            color: stepper.palette.button
             radius: 7
-            border.color: stepper.activeFocus ? Qt.tint(stepper.palette.highlight, "#60ffffff") : "#50473e"
+            border.color: stepper.activeFocus ? stepper.palette.brightText : stepper.palette.mid
         }
         up.indicator: Step { positive: true }
         down.indicator: Step { positive: false }
@@ -97,7 +96,7 @@ Item {
             width: slider.width
             height: 5
             radius: 2.5
-            color: "#47413c"
+            color: slider.palette.mid
             Rectangle {
                 height: parent.height
                 width: knob.x + knob.width / 2
@@ -123,7 +122,7 @@ Item {
                 radius: 3
                 antialiasing: true
                 color: slider.pressed ? Qt.tint(slider.palette.light, "#60ffffff") : slider.palette.light
-                border.color: slider.visualFocus ? "white" : "#181618"
+                border.color: slider.visualFocus ? "white" : slider.palette.base
                 border.width: 2
                 scale: slider.pressed || slider.hovered ? 1.12 : 1
                 Rectangle {

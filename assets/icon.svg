@@ -1,17 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
-  <rect x="3" y="3" width="122" height="122" rx="26" fill="#1b1819" stroke="#714b29" stroke-width="4"/>
-  <g transform="translate(24 9) scale(1.25)">
   <defs>
-    <linearGradient id="gold" x1="0" x2="0.5" y1="0" y2="1">
-      <stop stop-color="#fff5be"/><stop offset=".48" stop-color="#ffce71"/><stop offset="1" stop-color="#ee8732"/>
+    <radialGradient id="sea" cx=".62" cy=".34" r=".76">
+      <stop stop-color="#097686"/><stop offset=".54" stop-color="#08334d"/><stop offset="1" stop-color="#0b1329"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".35" y2="1">
+      <stop stop-color="#7ffff4"/><stop offset=".55" stop-color="#1983a2"/><stop offset="1" stop-color="#153a62"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1=".1" x2=".68" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".34" stop-color="#9dfff6"/><stop offset=".65" stop-color="#20eef1"/><stop offset="1" stop-color="#0087d2"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#91dffc"/><stop offset=".39" stop-color="#ffffff"/><stop offset=".41" stop-color="#68edef"/><stop offset="1" stop-color="#1391c3"/>
     </linearGradient>
   </defs>
-  <g fill="url(#gold)" fill-rule="evenodd">
-    <path d="M32 1 36 11 49 19 47 23 57 29 47 35 49 39 36 47 32 56 28 47 15 39 17 35 7 29 17 23 15 19 28 11ZM32 11 15 29 32 46 49 29Z"/>
-    <path d="M32 17 35.6 25.4 43 29 35.6 32.6 32 41 28.4 32.6 21 29 28.4 25.4Z"/>
-    <path d="M28.5 46H35.5V62H47V69H42V66H35.5V73H42V71H47V79H35.5V83L32 87 28.5 83Z"/>
-    <path d="M24 50H40L37 54H27ZM26 56H38L36 59H28Z"/>
-    <path d="M10 6 11.6 11 16 13 11.6 14.5 10 20 8.5 14.5 4 13 8.5 11ZM54 39 55.8 45.2 61 47 55.8 48.8 54 55 52.3 48.8 47 47 52.3 45.2Z"/>
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="url(#sea)" stroke="url(#edge)" stroke-width="3"/>
+  <g transform="translate(82 46) rotate(45) scale(.96 .93)">
+    <path fill="#021b35" d="M-9 22H9v25h14v11H9v7h18v13H9l-3 7-9 4-6-7Z"/>
+    <path fill="url(#ice)" d="M2 45h19v10H2ZM2 63h23v12H2Z"/>
+    <path fill="#d2fffc" d="M5 45h16l-3 3H5Zm0 18h20l-4 4H5Z"/>
+    <path fill="url(#silver)" d="M-7 21H7v57l-7 9-7-9Z"/>
+    <path fill="#12abc8" d="M-14 24H14l-4 9h-20Z"/>
+    <path fill="#f3ffff" d="M-14 24H14v4h-28Z"/>
   </g>
-  </g>
+  <path fill="#031e38" d="M82 12 92 25 106 23 104 38 116 46 103 56 105 70 90 68 82 80 71 68 58 70 60 56 47 46 60 36 58 22 73 24Z"/>
+  <path fill="url(#ice)" fill-rule="evenodd" d="M82 11 92 24 106 22 104 36 117 46 104 56 106 70 92 68 82 81 72 68 58 70 60 56 47 46 60 36 58 22 72 24ZM82 25 61 46 82 67 103 46Z"/>
+  <path fill="#eaffff" d="M47 46 60 36 58 22 68 32 61 46Zm21-14 4-8 10-13v14Zm14-7 24-3-10 10Z"/>
+  <path fill="#088ab7" d="M103 46h14l-13 10-8 4Zm-21 21 10 1-10 13-10-13-14 2 10-10Z"/>
+  <path fill="#5bfff9" d="M82 30 86.5 41.5 98 46l-11.5 4.5L82 62l-4.5-11.5L66 46l11.5-4.5Z"/>
+  <path fill="white" d="M82 30v16H66l11.5-4.5ZM34 19l3 10 9 3-9 3-3 10-3-10-9-3 9-3Zm59 59 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z"/>
 </svg>

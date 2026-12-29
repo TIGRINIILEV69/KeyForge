@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="night" cx=".49" cy=".4" r=".69">
+      <stop stop-color="#6936b0"/><stop offset=".62" stop-color="#2c1852"/><stop offset="1" stop-color="#120f2c"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".28" y2="1">
+      <stop stop-color="#c5a5ff"/><stop offset=".46" stop-color="#8354b7"/><stop offset="1" stop-color="#332165"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1=".1" x2=".85" y2=".95">
+      <stop stop-color="white"/><stop offset=".22" stop-color="#dad5ff"/><stop offset=".47" stop-color="#968ae4"/>
+      <stop offset=".52" stop-color="#f9f2ff"/><stop offset=".72" stop-color="#c0b9ff"/><stop offset="1" stop-color="#796ed1"/>
+    </linearGradient>
+    <linearGradient id="gem" x1=".2" y1="0" x2=".6" y2="1">
+      <stop stop-color="#d280ff"/><stop offset=".46" stop-color="#8939f9"/><stop offset="1" stop-color="#3d0db4"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="#ffffff"/><stop offset="1" stop-color="#ebd5ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="28" fill="url(#night)" stroke="url(#rim)" stroke-width="3"/>
+  <path fill="#130734" d="M64 16Q83 31 109 33L105 67Q102 96 64 118 26 96 23 67L19 33Q45 31 64 16Z"/>
+  <path fill="url(#steel)" d="M64 13Q85 28 109 29L105 63Q102 91 64 114 26 91 23 63L19 29Q43 28 64 13Z"/>
+  <path fill="#fff" d="M19 29Q43 28 64 13L64 22Q47 34 29 37Zm45 83V99Q94 81 99 61 95 87 64 112Z"/>
+  <path fill="#493687" d="M19 29 29 37 32 63Q35 84 64 103V114Q26 91 23 63Zm45-7 35 15 10-8-7 29-8-10Z"/>
+  <path fill="#200744" d="M64 21Q82 33 101 36L98 62Q96 84 64 105 32 84 30 62L27 36Q46 33 64 21Z"/>
+  <path fill="url(#gem)" d="M64 25Q81 36 97 39L94 62Q91 83 64 101 37 83 34 62L31 39Q47 36 64 25Z"/>
+  <path fill="#f3c1ff" d="M31 39Q47 36 64 25L51 39 36 54Z"/>
+  <path fill="#ba66ff" d="M36 54 51 39 64 25V35L43 65Z"/>
+  <path fill="#6421c5" d="M64 25Q81 36 97 39L87 64 64 101Z"/>
+  <path fill="#390990" d="M64 101 82 68 97 39 94 62Q91 83 64 101Z"/>
+  <path fill="#c786ff" d="M64 25Q81 36 97 39L81 40Z"/>
+  <path fill="#300662" d="M54 65a16 16 0 1 1 20 0l6 19H48Z"/>
+  <path fill="url(#light)" d="M58 62a12 12 0 1 1 12 0l6 18H52Z"/>
+  <path fill="white" d="m101 15 3 12 11 3-11 3-3 12-3-12-11-3 11-3ZM27 64l2.5 9.5L38 76l-8.5 2.5L27 88l-2.5-9.5L16 76l8.5-2.5Z"/>
+</svg>
