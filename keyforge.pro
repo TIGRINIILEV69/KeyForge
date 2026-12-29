@@ -10,6 +10,8 @@ SOURCES += src/forge.cpp
 CONFIG(keyforge_tests) {
     QT += testlib
     CONFIG += testcase
+    # Avoid copy relocations for QtTest's global state across Qt minor versions.
+    linux: QMAKE_CXXFLAGS += -fPIC
     TARGET = tst_keyforge
     SOURCES += tests/tst_keyforge.cpp
 } else {
