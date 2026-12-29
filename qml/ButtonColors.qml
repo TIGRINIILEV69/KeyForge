@@ -35,23 +35,7 @@ Popup {
         if (!hex.activeFocus)
             hex.text = selected.toString().toUpperCase()
     }
-    background: Rectangle {
-        radius: 10
-        color: popup.palette.window
-        border.color: popup.palette.mid
-    }
-
-    component Option: Button {
-        id: option
-        height: 34
-        font.pixelSize: 14
-        background: Rectangle {
-            radius: 6
-            color: option.down ? option.palette.mid : option.hovered ? option.palette.button : option.palette.light
-            border.color: option.visualFocus ? "white" : option.palette.mid
-        }
-        HoverHandler { cursorShape: Qt.PointingHandCursor }
-    }
+    background: ForgePanel { compact: true }
 
     contentItem: Column {
         spacing: 13
@@ -61,11 +45,11 @@ Popup {
             Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: "Button color"
-                color: popup.palette.windowText
+                color: popup.palette.brightText
                 font.pixelSize: 16
                 font.bold: true
             }
-            Option {
+            ColorMenuButton {
                 objectName: "resetColor"
                 anchors.right: parent.right
                 width: 60
@@ -93,8 +77,9 @@ Popup {
                     background: Rectangle {
                         radius: height / 2
                         color: "transparent"
-                        border.color: popup.selected == swatch.modelData.color ? "white"
-                                    : swatch.hovered || swatch.visualFocus ? "#bcbcc2" : "transparent"
+                        border.width: popup.selected == swatch.modelData.color ? 2 : 1
+                        border.color: popup.selected == swatch.modelData.color ? popup.palette.brightText
+                                    : swatch.hovered || swatch.visualFocus ? popup.palette.placeholderText : "transparent"
                         Rectangle {
                             anchors.fill: parent
                             anchors.margins: 3
@@ -135,7 +120,7 @@ Popup {
                 background: Rectangle {
                     radius: 6
                     color: hex.palette.base
-                    border.color: hex.activeFocus ? "white" : hex.palette.mid
+                    border.color: hex.activeFocus ? hex.palette.brightText : hex.palette.mid
                     Rectangle {
                         anchors.verticalCenter: parent.verticalCenter
                         x: 10
@@ -147,9 +132,10 @@ Popup {
                     }
                 }
             }
-            Option {
+            ColorMenuButton {
                 objectName: "moreColors"
                 width: 147
+                highlighted: true
                 text: "More colors…"
                 onClicked: {
                     dialog.selectedColor = popup.selected

@@ -1,3 +1,5 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import QtQuick.Controls.Basic
 
@@ -18,12 +20,17 @@ Dialog {
     title: "Button color"
     header: Label {
         text: editor.title
+        color: editor.palette.brightText
         font.bold: true
         font.pixelSize: 16
         topPadding: 16
         leftPadding: 16
     }
     footer: DialogButtonBox {
+        delegate: ColorMenuButton {
+            id: dialogButton
+            highlighted: editor.visible && editor.standardButton(Dialog.Ok) === dialogButton
+        }
         spacing: 8
         padding: 16
         topPadding: 0
@@ -45,11 +52,7 @@ Dialog {
         selectedColor = Qt.hsva(hue.value, saturation, brightness, 1)
     }
 
-    background: Rectangle {
-        color: editor.palette.window
-        border.color: editor.palette.mid
-        radius: 10
-    }
+    background: ForgePanel { compact: true }
 
     contentItem: Column {
         spacing: 10
@@ -84,7 +87,7 @@ Dialog {
                     GradientStop { position: 0; color: "transparent" }
                     GradientStop { position: 1; color: "black" }
                 }
-                border.color: field.activeFocus ? "#aaffffff" : "transparent"
+                border.color: field.activeFocus ? field.palette.brightText : field.palette.mid
             }
             Rectangle {
                 x: editor.saturation * field.width - radius
@@ -159,6 +162,20 @@ Dialog {
                 Accessible.name: "Color format"
                 width: 80
                 height: 36
+                font.pixelSize: 14
+                indicator: Image {
+                    anchors.right: parent.right
+                    anchors.rightMargin: 9
+                    anchors.verticalCenter: parent.verticalCenter
+                    source: "../assets/icons/arrow.svg"
+                    sourceSize: Qt.size(14, 14)
+                    rotation: mode.popup.visible ? 180 : 0
+                }
+                background: Rectangle {
+                    radius: 6
+                    color: mode.hovered ? mode.palette.light : mode.palette.alternateBase
+                    border.color: mode.activeFocus ? mode.palette.brightText : mode.palette.mid
+                }
                 model: ["Hex", "RGB", "HSV", "HSL"]
             }
             TextField {
@@ -167,7 +184,13 @@ Dialog {
                 Accessible.name: mode.currentText + " color"
                 width: 170
                 height: 36
+                font.family: "monospace"
                 font.pixelSize: 14
+                background: Rectangle {
+                    radius: 6
+                    color: input.palette.base
+                    border.color: input.activeFocus ? input.palette.brightText : input.palette.mid
+                }
                 selectByMouse: true
                 readonly property string formatted: {
                     const c = editor.selectedColor

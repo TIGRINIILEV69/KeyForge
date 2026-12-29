@@ -18,29 +18,24 @@ ApplicationWindow {
     maximumHeight: 627
     color: "#0a1220"
     font.family: "Noto Sans"
-    // Keep dialog surfaces independent of the selected button gradient.
-    palette.window: "#212124"
-    palette.light: "#2c2c30"
-    palette.dark: "#73737c"
-    palette.mid: "#515157"
-    palette.base: "#18181b"
+    // Popups inherit the blue theme. Only the main controls use the chosen accent.
+    palette.window: "#142337"
+    palette.base: window.color
+    palette.button: "#142337"
+    palette.alternateBase: "#1d384e"
+    palette.light: "#23516a"
+    palette.mid: "#2b475e"
+    palette.midlight: "#577e94"
+    palette.dark: "#a6bed1"
     palette.shadow: "black"
-    palette.button: "#414147"
-    palette.highlight: "#696976"
-    palette.windowText: "#f4f4f5"
-    palette.text: "#f4f4f5"
-    palette.buttonText: "#f4f4f5"
+    palette.text: "#e5f2ff"
+    palette.windowText: "#e5f2ff"
+    palette.buttonText: "#e5f2ff"
+    palette.placeholderText: "#a6bed1"
+    palette.brightText: "#78f7fa"
+    palette.highlight: "#21617e"
     palette.highlightedText: "white"
 
-    // The main controls share a midnight finish and a user-selected accent.
-    contentItem.palette.base: window.color
-    contentItem.palette.button: "#142337"
-    contentItem.palette.alternateBase: "#1d384e"
-    contentItem.palette.mid: "#2b475e"
-    contentItem.palette.midlight: "#577e94"
-    contentItem.palette.text: "#e5f2ff"
-    contentItem.palette.placeholderText: "#a6bed1"
-    contentItem.palette.brightText: "#78f7fa"
     contentItem.palette.highlight: settings.buttonColor
     contentItem.palette.light: colors.light
     contentItem.palette.dark: colors.dark
@@ -189,36 +184,12 @@ ApplicationWindow {
             onPicked: color => settings.buttonColor = color
         }
 
-        Rectangle {
+        ForgePanel {
             id: panel
             x: 24
             y: 92
             width: parent.width - 2 * x
             height: 226
-            radius: 13
-            gradient: Gradient {
-                GradientStop { position: 0; color: "#133047" }
-                GradientStop { position: 0.54; color: "#101f32" }
-                GradientStop { position: 1; color: "#12283c" }
-            }
-            border.color: "#296583"
-
-            Image {
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.verticalCenter: parent.top
-                source: "../assets/icons/crest.svg"
-            }
-
-            Repeater {
-                model: 4
-                delegate: Image {
-                    required property int index
-                    x: index === 1 || index === 2 ? panel.width - width : 0
-                    y: index > 1 ? panel.height - height : 0
-                    source: "../assets/icons/corner.svg"
-                    rotation: index * 90
-                }
-            }
 
             Strength {
                 id: strength

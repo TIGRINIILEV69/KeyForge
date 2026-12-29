@@ -10,8 +10,8 @@ Download one package from [GitHub Releases](https://github.com/TIGRINIILEV69/Key
 
 | Package | x86_64 (Intel or AMD) | aarch64 (64-bit ARM) |
 | --- | --- | --- |
-| Flatpak | `KeyForge-1.0.0-x86_64.flatpak` | `KeyForge-1.0.0-aarch64.flatpak` |
-| Debian 13 | `keyforge_1.0.0-1_amd64.deb` | `keyforge_1.0.0-1_arm64.deb` |
+| Flatpak | `KeyForge-1.0.1-x86_64.flatpak` | `KeyForge-1.0.1-aarch64.flatpak` |
+| Debian 13 | `keyforge_1.0.1-1_amd64.deb` | `keyforge_1.0.1-1_arm64.deb` |
 
 For an optional integrity check, download `SHA256SUMS` to the same folder and run `sha256sum --ignore-missing -c SHA256SUMS` there.
 
@@ -20,7 +20,7 @@ For an optional integrity check, download `SHA256SUMS` to the same folder and ru
 This is the recommended option across Linux distributions, including systems that ship older versions of Qt. Install Flatpak through your distribution, then run these commands from the download folder. The first install may also download the shared KDE runtime from Flathub. Any desktop with X11 or Wayland can use the runtime.
 
 ```sh
-flatpak install --user "./KeyForge-1.0.0-$(uname -m).flatpak"
+flatpak install --user "./KeyForge-1.0.1-$(uname -m).flatpak"
 flatpak run io.github.tigriniilev69.KeyForge
 ```
 
@@ -31,7 +31,7 @@ For a newer downloaded bundle, add `--reinstall` to the install command. To remo
 From the download folder, install the matching package with APT so it can resolve the Qt modules and other dependencies.
 
 ```sh
-sudo apt install "./keyforge_1.0.0-1_$(dpkg --print-architecture).deb"
+sudo apt install "./keyforge_1.0.1-1_$(dpkg --print-architecture).deb"
 ```
 
 Open **KeyForge** in the applications menu or run `keyforge`. To remove the package, run `sudo apt remove keyforge`. If you already installed from source under `~/.local`, its launcher can take precedence over a system package.
