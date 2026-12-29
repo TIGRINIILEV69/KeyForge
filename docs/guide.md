@@ -36,7 +36,7 @@ Download `SHA256SUMS` from the same release into the package folder and run `sha
 - **Length** ranges from 4 to 64 characters. **Quantity** ranges from 1 to 20 passwords. Changing either setting or toggling a character set generates new results silently.
 - **Forge password** (`Ctrl+G`) generates fresh results with sparks and a hammer strike. Use the speaker to mute the sound.
 - **Copy** (`Ctrl+C`) copies the current results, one password per line. In a batch, use the copy icon on a row to copy just that password. The eye hides or reveals the results.
-- **Button color** changes the buttons, sliders and checkboxes. Choose **Mithril** for the blue theme shown in the README. **Reset** restores red. KeyForge remembers your color and sound settings.
+- **Button color** changes the buttons, sliders and checkboxes. **Reset** restores the default red shown in the README. KeyForge remembers your color and sound settings.
 
 KeyForge keeps no password history. It marks copied text as secret for KDE and leaves clipboard clearing to you and your clipboard manager.
 

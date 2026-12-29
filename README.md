@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/keyforge.png" width="400" alt="KeyForge with the blue Mithril theme, a 20-character example password and its strength in bits">
+  <img src="docs/keyforge-orichalcum.png" width="400" alt="KeyForge with red buttons and Orichalcum selected, showing a 22-character example password at 144 bits">
 </p>
 
 ## Quick start
