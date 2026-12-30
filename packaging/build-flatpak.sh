@@ -42,6 +42,7 @@ flatpak build --bind-mount="/work=$work/src" --build-dir=/work "$work/app" sh -e
 share="$work/app/files/share"
 install -Dm644 assets/icon.svg "$share/icons/hicolor/scalable/apps/$app.svg"
 install -Dm644 assets/fonts/OFL.txt "$share/licenses/keyforge/Cinzel.txt"
+install -Dm644 LICENSE "$share/licenses/keyforge/LICENSE"
 mkdir -p "$share/applications"
 sed "s/^Icon=.*/Icon=$app/" packaging/keyforge.desktop > "$share/applications/$app.desktop"
 flatpak build-finish --command=keyforge --socket=wayland --socket=fallback-x11 \

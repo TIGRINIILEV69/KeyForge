@@ -9,7 +9,7 @@ case "${1:-}" in
 esac
 
 fail() {
-    echo "$1 See README.md for packages or install the Flatpak." >&2
+    echo "$1 See docs/guide.md for Linux dependencies or install the Flatpak." >&2
     exit 1
 }
 

@@ -20,6 +20,7 @@ install -Dm644 ../../packaging/keyforge.desktop "$root/usr/share/applications/ke
 install -Dm644 ../../assets/icon.svg "$root/usr/share/icons/hicolor/scalable/apps/keyforge-mithril.svg"
 install -Dm644 ../../assets/fonts/OFL.txt "$root/usr/share/doc/keyforge/Cinzel-OFL.txt"
 install -Dm644 ../../README.md "$root/usr/share/doc/keyforge/README.md"
+install -Dm644 ../../LICENSE "$root/usr/share/doc/keyforge/copyright"
 echo "Source: keyforge" > debian/control
 libs=$(dpkg-shlibdeps -O -e"$root/usr/bin/keyforge")
 cat > "$root/DEBIAN/control" <<CONTROL

@@ -75,7 +75,13 @@ cp "$qt/plugins/platforms/qoffscreen.dll" "$dist/plugins/platforms/"
 (
     cd "$dist"
     unset QT_PLUGIN_PATH QML_IMPORT_PATH QML2_IMPORT_PATH
-    PATH=/c/Windows/System32:/c/Windows QT_QUICK_BACKEND=software ./tst_keyforge.exe
+    # Qt can send console output to the Windows debugger on a hosted runner.
+    # Write a test report outside the ZIP and echo it on success or failure.
+    result=0
+    PATH=/c/Windows/System32:/c/Windows QT_QUICK_BACKEND=software \
+        ./tst_keyforge.exe -o ../tests.txt,txt || result=$?
+    cat ../tests.txt
+    exit "$result"
 )
 rm "$dist/tst_keyforge.exe" "$dist/Qt6Test.dll" "$dist/plugins/platforms/qoffscreen.dll"
 (cd "$work" && zip -qr "$name.zip" "$name")
