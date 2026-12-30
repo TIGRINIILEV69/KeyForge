@@ -10,12 +10,12 @@ ApplicationWindow {
     required property var forge
     title: "KeyForge"
     visible: true
-    width: Math.min(maximumWidth, Screen.desktopAvailableWidth - 12)
-    height: Math.min(maximumHeight, Screen.desktopAvailableHeight - 60)
+    readonly property int defaultWidth: 520
+    readonly property int defaultHeight: 627
+    width: Math.min(defaultWidth, Screen.desktopAvailableWidth - 12)
+    height: Math.min(defaultHeight, Screen.desktopAvailableHeight - 60)
     minimumWidth: 350
-    maximumWidth: 520
     minimumHeight: 420
-    maximumHeight: 627
     color: "#0a1220"
     font.family: "Noto Sans"
     // Popups inherit the blue theme. Only the main controls use the chosen accent.
@@ -114,13 +114,14 @@ ApplicationWindow {
 
     FontLoader { id: cinzel; source: "../assets/fonts/Cinzel.ttf" }
 
-    // Keep the one-page layout visible on small or highly scaled desktops.
+    // Shrink only for compact windows. At normal and larger sizes, render
+    // directly in logical pixels and let Qt handle the display pixel ratio.
     Item {
         id: page
-        width: 520
-        height: 627
+        scale: Math.min(1, parent.width / window.defaultWidth, parent.height / window.defaultHeight)
+        width: Math.min(960, Math.round(parent.width / scale))
+        height: Math.round(parent.height / scale)
         anchors.centerIn: parent
-        scale: Math.min(parent.width / width, parent.height / height)
 
         Row {
             id: brand
@@ -187,9 +188,11 @@ ApplicationWindow {
         ForgePanel {
             id: panel
             x: 24
-            y: 92
+            anchors.top: parent.top
+            anchors.topMargin: 92
             width: parent.width - 2 * x
-            height: 226
+            anchors.bottom: ranges.top
+            anchors.bottomMargin: 20
 
             Strength {
                 id: strength
@@ -218,8 +221,10 @@ ApplicationWindow {
                 id: results
                 objectName: "results"
                 x: 20
-                y: 49
-                height: 98
+                anchors.top: parent.top
+                anchors.topMargin: 49
+                anchors.bottom: actions.top
+                anchors.bottomMargin: 11
                 width: parent.width - x * 2
                 model: window.passwords
                 concealed: window.concealed
@@ -228,22 +233,25 @@ ApplicationWindow {
             }
 
             Row {
+                id: actions
                 x: 18
+                width: parent.width - 2 * x
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: 18
                 spacing: 12
                 ActionButton {
                     id: hammer
                     objectName: "hammer"
-                    width: 282
+                    width: parent.width - parent.spacing - copyButton.width
                     text: "Forge password" + (quantity.value > 1 ? "s" : "")
                     glyph: "hammer"
                     primary: true
                     onClicked: window.strike()
                 }
                 ActionButton {
+                    id: copyButton
                     objectName: "copy"
-                    width: 142
+                    width: Math.round((parent.width - parent.spacing) / 3)
                     text: window.copied === -2 ? "Copied" : quantity.value > 1 ? "Copy all" : "Copy"
                     glyph: window.copied === -2 ? "check" : "copy"
                     onClicked: window.copy(-2)
@@ -252,8 +260,10 @@ ApplicationWindow {
         }
 
         Column {
+            id: ranges
             x: panel.x
-            y: panel.y + panel.height + 20
+            anchors.bottom: toggles.top
+            anchors.bottomMargin: 9
             width: panel.width
             spacing: 12
             RangeControl {
@@ -277,6 +287,7 @@ ApplicationWindow {
         }
 
         Grid {
+            id: toggles
             x: panel.x
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 24

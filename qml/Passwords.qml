@@ -41,7 +41,7 @@ ListView {
         required property int index
         required property string modelData
         width: view.width
-        height: view.multiple ? view.height / 2 : view.height
+        height: view.multiple ? 49 : view.height
 
         Text {
             id: password
@@ -59,9 +59,10 @@ ListView {
             font.bold: true
             font.pixelSize: {
                 const columns = line.modelData.length
+                const fit = Math.floor(width / (columns * 0.61))
                 if (view.multiple)
-                    return columns <= 32 ? Math.min(17, Math.floor(width / (columns * 0.61))) : 16
-                return columns <= 32 ? Math.min(25, Math.floor(width / (columns * 0.61))) : 19
+                    return Math.min(17, Math.max(16, fit))
+                return Math.min(40, Math.round(width / 17), Math.max(19, fit))
             }
             color: "#f2fbff"
         }

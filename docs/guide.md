@@ -6,14 +6,14 @@
 
 Run `uname -m` to check your processor. Choose **x86_64** (amd64) for 64-bit Intel or AMD, or **aarch64** (arm64) for 64-bit ARM. Download one package from the release page and run the matching command from your download folder.
 
-The examples below use version 1.0.1. For a different release, use the version in the downloaded filename.
+The examples below use version 1.0.2. For a different release, use the version in the downloaded filename.
 
 ### Flatpak
 
 Install Flatpak through your distribution first. The first install may download the KDE runtime from Flathub.
 
 ```sh
-flatpak install --user "./KeyForge-1.0.1-$(uname -m).flatpak"
+flatpak install --user "./KeyForge-1.0.2-$(uname -m).flatpak"
 flatpak run io.github.tigriniilev69.KeyForge
 ```
 
@@ -22,7 +22,7 @@ To update from a downloaded bundle, add `--reinstall` to the install command. To
 ### Debian 13
 
 ```sh
-sudo apt install "./keyforge_1.0.1-1_$(dpkg --print-architecture).deb"
+sudo apt install "./keyforge_1.0.2-1_$(dpkg --print-architecture).deb"
 ```
 
 Open **KeyForge** from the applications menu or run `keyforge`. To remove it, run `sudo apt remove keyforge`. An earlier installation under `~/.local` can take precedence over a system package.
@@ -34,6 +34,7 @@ Download `SHA256SUMS` from the same release into the package folder and run `sha
 ## Using KeyForge
 
 - **Length** ranges from 4 to 64 characters. **Quantity** ranges from 1 to 20 passwords. Changing either setting or toggling a character set generates new results silently.
+- **Resize** the window vertically to see more rows without changing the generated passwords. A wider window gives long passwords more room.
 - **Forge password** (`Ctrl+G`) generates fresh results with sparks and a hammer strike. Use the speaker to mute the sound.
 - **Copy** (`Ctrl+C`) copies the current results, one password per line. In a batch, use the copy icon on a row to copy just that password. The eye hides or reveals the results.
 - **Button color** changes the buttons, sliders and checkboxes. **Reset** restores the default red shown in the README. KeyForge remembers your color and sound settings.

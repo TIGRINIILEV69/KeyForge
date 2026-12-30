@@ -242,6 +242,57 @@ private slots:
         QTRY_COMPARE(window->size(), initialSize);
     }
 
+    void resizeResults()
+    {
+        const auto initialSize = window->size();
+        QVERIFY(window->maximumWidth() >= 3840);
+        QVERIFY(window->maximumHeight() >= 2160);
+        window->resize(520, 627);
+        auto *results = item("results");
+        QVERIFY(results);
+        QTRY_COMPARE(results->height(), 98);
+        click("QuantitySlider", 0.995);
+        const auto batch = passwords();
+        QCOMPARE(batch.size(), 20);
+        QTRY_VERIFY(item("password1"));
+        const auto rowHeight = item("password1")->height();
+        const auto top = results->mapToScene({0, 0});
+        const auto hammer = item("hammer")->mapRectToScene(item("hammer")->boundingRect());
+        const auto slider = item("LengthSlider")->mapRectToScene(item("LengthSlider")->boundingRect());
+        const auto extra = 6 * rowHeight;
+        window->resize(520, 627 + extra);
+        QTRY_COMPARE(results->height(), 98 + extra);
+        QCOMPARE(results->mapToScene({0, 0}), top);
+        QCOMPARE(item("hammer")->mapRectToScene(item("hammer")->boundingRect()), hammer.translated(0, extra));
+        QCOMPARE(item("LengthSlider")->mapRectToScene(item("LengthSlider")->boundingRect()), slider.translated(0, extra));
+        QTRY_VERIFY(item("password7"));
+        QCOMPARE(item("password7")->height(), rowHeight);
+        QCOMPARE(item("password7")->mapToItem(results, {0, rowHeight}).y(), results->height());
+        QCOMPARE(passwords(), batch);
+        click("copyRow7");
+        QCOMPARE(QGuiApplication::clipboard()->text(), batch[7]);
+        capture("tall");
+
+        window->resize(1920, 1020);
+        QTRY_COMPARE(results->height(), 491);
+        QVERIFY(results->width() > 432);
+        auto *icon = item("brandIcon");
+        QCOMPARE(icon->mapRectToScene(icon->boundingRect()).size(), icon->size());
+        QCOMPARE(passwords(), batch);
+        click("LengthSlider", 0.995);
+        QTRY_VERIFY(item("password9"));
+        QVERIFY(item("password9")->property("contentWidth").toDouble() <= item("password9")->width());
+        capture("maximized-batch");
+        click("QuantitySlider", 0.005);
+        QTRY_COMPARE(item("password0")->height(), results->height());
+        click("tier");
+        click("chooseMithril");
+        capture("maximized");
+        delete window;
+        loadWindow();
+        QCOMPARE(window->size(), initialSize);
+    }
+
     void tiers()
     {
         QStringList names = {"Copper", "Bronze", "Iron", "Steel", "Silver", "Gold",
