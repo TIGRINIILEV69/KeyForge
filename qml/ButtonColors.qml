@@ -105,7 +105,7 @@ Popup {
                 width: 152
                 height: 34
                 leftPadding: 36
-                font.family: "monospace"
+                font.family: Qt.platform.os === "windows" ? "Consolas" : "monospace"
                 font.pixelSize: 15
                 validator: RegularExpressionValidator { regularExpression: /#?[0-9a-fA-F]{6}/ }
                 onTextEdited: {

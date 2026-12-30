@@ -1,0 +1,21 @@
+KeyForge for Windows x64
+
+Extract the entire ZIP to a folder you can write to, then open KeyForge.exe.
+Keep the DLLs, plugins and qml folders beside the executable. To update,
+close KeyForge and extract the new version into a fresh folder.
+
+Ctrl+G generates passwords. Ctrl+C copies all results. Use the copy button
+beside a row for a single password. Increase Quantity and resize the window
+vertically to see more results. KeyForge keeps no password history.
+Other software may read or save your clipboard.
+
+Guide and releases
+https://github.com/TIGRINIILEV69/KeyForge
+
+KeyForge is distributed under the MIT license. The separate runtime
+libraries retain their own licenses. Qt 6 and GMP are dynamically linked
+under LGPLv3. You may replace these DLLs with compatible builds and debug
+changes to them. See licenses/ for notices, license texts and versions.
+MSYS2 package recipes, source URLs and patches are available at
+https://github.com/msys2/MINGW-packages
+https://packages.msys2.org/

@@ -55,7 +55,7 @@ ListView {
             wrapMode: Text.WrapAnywhere
             fontSizeMode: Text.Fit
             minimumPixelSize: 12
-            font.family: "monospace"
+            font.family: Qt.platform.os === "windows" ? "Consolas" : "monospace"
             font.bold: true
             font.pixelSize: {
                 const columns = line.modelData.length

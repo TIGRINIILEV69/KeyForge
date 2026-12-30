@@ -65,7 +65,7 @@ Item {
         onValueModified: root.value = value
         Accessible.name: root.label
         editable: true
-        font.family: "monospace"
+        font.family: Qt.platform.os === "windows" ? "Consolas" : "monospace"
         font.pixelSize: 16
         font.weight: Font.Bold
         background: Rectangle {

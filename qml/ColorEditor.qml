@@ -184,7 +184,7 @@ Dialog {
                 Accessible.name: mode.currentText + " color"
                 width: 170
                 height: 36
-                font.family: "monospace"
+                font.family: Qt.platform.os === "windows" ? "Consolas" : "monospace"
                 font.pixelSize: 14
                 background: Rectangle {
                     radius: 6

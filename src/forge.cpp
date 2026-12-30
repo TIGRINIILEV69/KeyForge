@@ -91,6 +91,11 @@ void Forge::copy(const QString &text) const
 {
     auto *data = new QMimeData;
     data->setText(text);
+#ifdef Q_OS_WIN
+    // Ask Windows to omit this clipboard entry from history and cloud sync.
+    data->setData("application/x-qt-windows-mime;value=\"ExcludeClipboardContentFromMonitorProcessing\"", "1");
+#else
     data->setData("application/x-kde-passwordManagerHint", "secret");
+#endif
     QGuiApplication::clipboard()->setMimeData(data);
 }

@@ -59,7 +59,7 @@ CheckBox {
             anchors.verticalCenter: parent.verticalCenter
             text: box.sample
             color: box.palette.placeholderText
-            font.family: "monospace"
+            font.family: Qt.platform.os === "windows" ? "Consolas" : "monospace"
             font.pixelSize: 13
         }
     }

@@ -375,7 +375,12 @@ private slots:
         QCOMPARE(QGuiApplication::clipboard()->text(), batch[1]);
         click("copy");
         QCOMPARE(QGuiApplication::clipboard()->text(), batch.join('\n'));
-        QCOMPARE(QGuiApplication::clipboard()->mimeData()->data("application/x-kde-passwordManagerHint"), "secret");
+        const auto *data = QGuiApplication::clipboard()->mimeData();
+#ifdef Q_OS_WIN
+        QCOMPARE(data->data("application/x-qt-windows-mime;value=\"ExcludeClipboardContentFromMonitorProcessing\""), "1");
+#else
+        QCOMPARE(data->data("application/x-kde-passwordManagerHint"), "secret");
+#endif
         capture("hidden");
         click("visibility");
         click("QuantitySlider", 0.005);
@@ -474,6 +479,11 @@ int main(int argc, char **argv)
     if (!config.isValid())
         return 1;
     qputenv("XDG_CONFIG_HOME", config.path().toLocal8Bit());
+#ifdef Q_OS_WIN
+    // Native Windows settings live in the registry and ignore XDG_CONFIG_HOME.
+    QSettings::setDefaultFormat(QSettings::IniFormat);
+    QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, config.path());
+#endif
     QCoreApplication::setAttribute(Qt::AA_DontUseNativeDialogs);
     QGuiApplication app(argc, argv);
     TestKeyForge tests;

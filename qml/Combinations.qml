@@ -66,7 +66,7 @@ Button {
                 width: parent.width
                 text: control.grouped
                 color: control.palette.brightText
-                font.family: "monospace"
+                font.family: Qt.platform.os === "windows" ? "Consolas" : "monospace"
                 font.pixelSize: 15
                 wrapMode: Text.WordWrap
             }

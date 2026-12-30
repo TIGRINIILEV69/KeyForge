@@ -17,7 +17,7 @@ ApplicationWindow {
     minimumWidth: 350
     minimumHeight: 420
     color: "#0a1220"
-    font.family: "Noto Sans"
+    font.family: Qt.platform.os === "windows" ? "Segoe UI" : "Noto Sans"
     // Popups inherit the blue theme. Only the main controls use the chosen accent.
     palette.window: "#142337"
     palette.base: window.color
